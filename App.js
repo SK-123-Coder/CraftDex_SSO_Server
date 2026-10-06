@@ -9,9 +9,9 @@ const app = express();
 
 app.use(cors({
     origin: [
-        process.env.AUTH_FRONTEND_URL,
-        process.env.APP1_URL,
-        process.env.APP2_URL
+        ...process.env.AUTH_FRONTEND_URL.split(','),
+        ...process.env.APP1_URL.split(','),
+        ...process.env.APP2_URL.split(',')
     ],
     credentials: true
 }));
